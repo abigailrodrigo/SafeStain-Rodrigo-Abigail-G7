@@ -19,3 +19,14 @@ class ProfileUpdateForm(forms.ModelForm):
     class Meta:
         model = CustomUser
         fields = ("email", "skin_type", "skin_triggers")
+
+
+from .models import CustomUser, DiaryEntry
+
+class DiaryEntryForm(forms.ModelForm):
+    class Meta:
+        model = DiaryEntry
+        fields = ('skin_rating',)
+        widgets = {
+            'skin_rating': forms.RadioSelect(),
+        }

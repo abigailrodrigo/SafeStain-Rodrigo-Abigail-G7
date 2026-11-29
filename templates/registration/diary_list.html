@@ -1,0 +1,17 @@
+{% extends 'registration/base.html' %}
+{% block content %}
+<h2>My Skin Diary</h2>
+<a href="{% url 'diary_create' %}">+ Add Today's Entry</a>
+<hr>
+<ul>
+    {% for entry in entries %}
+        <li>
+            <strong>{{ entry.entry_date }}</strong>: {{ entry.skin_rating }} 
+            <a href="{% url 'diary_update' entry.pk %}">(Edit)</a> | 
+            <a href="{% url 'diary_delete' entry.pk %}">(Delete)</a>
+        </li>
+    {% empty %}
+        <li>No entries yet. Start logging today!</li>
+    {% endfor %}
+</ul>
+{% endblock %}

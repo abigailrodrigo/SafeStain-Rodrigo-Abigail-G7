@@ -1,0 +1,10 @@
+{% extends 'registration/base.html' %}
+{% block content %}
+<h2>Log Your Skin</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Entry</button>
+</form>
+<a href="{% url 'diary_list' %}">Cancel</a>
+{% endblock %}
