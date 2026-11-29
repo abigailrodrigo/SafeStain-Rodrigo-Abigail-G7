@@ -1,0 +1,25 @@
+{% extends 'registration/base.html' %}
+{% block content %}
+<h2>Product Search</h2>
+
+<form method="get">
+    {{ search_form.as_p }}
+    <button type="submit">Search</button>
+</form>
+
+{% if user.role == 'ADMIN' %}
+    <p><a href="{% url 'product_create' %}">+ Add New Product</a></p>
+{% endif %}
+
+<hr>
+<ul>
+    {% for product in products %}
+        <li>
+            <strong>{{ product.brand }} - {{ product.name }}</strong> 
+            (Safety: {{ product.safety_result }})
+        </li>
+    {% empty %}
+        <li>No products found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

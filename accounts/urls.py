@@ -3,7 +3,8 @@ from .views import (
     SignUpView, CustomLoginView, CustomLogoutView,
     ProfileUpdateView, DashboardRedirectView,
     AdminDashboardView, UserDashboardView,
-    DiaryListView, DiaryCreateView, DiaryUpdateView, DiaryDeleteView
+    DiaryListView, DiaryCreateView, DiaryUpdateView, DiaryDeleteView,
+    ProductListView, ProductCreateView,
 )
 
 urlpatterns = [
@@ -19,4 +20,7 @@ urlpatterns = [
     path("diary/new/", DiaryCreateView.as_view(), name="diary_create"),
     path("diary/<int:pk>/edit/", DiaryUpdateView.as_view(), name="diary_update"),
     path("diary/<int:pk>/delete/", DiaryDeleteView.as_view(), name="diary_delete"),
+
+    path("products/", ProductListView.as_view(), name="product_list"),
+    path("products/new/", ProductCreateView.as_view(), name="product_create"),
 ]
