@@ -31,3 +31,19 @@ class DiaryEntry(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.entry_date} - {self.skin_rating}"
+
+
+class Product(models.Model):
+    SAFETY_CHOICES = (
+        ('Red', 'Red'),
+        ('Yellow', 'Yellow'),
+        ('Green', 'Green'),
+    )
+    name = models.CharField(max_length=200)
+    brand = models.CharField(max_length=100)
+    ingredients = models.TextField()
+    safety_result = models.CharField(max_length=10, choices=SAFETY_CHOICES, default='Green')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.brand} - {self.name}"

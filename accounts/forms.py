@@ -30,3 +30,9 @@ class DiaryEntryForm(forms.ModelForm):
         widgets = {
             'skin_rating': forms.RadioSelect(),
         }
+
+class ProductSearchForm(forms.Form):
+    query = forms.CharField(
+        required=False, 
+        widget=forms.TextInput(attrs={'placeholder': 'Search by product name or brand...'})
+    )

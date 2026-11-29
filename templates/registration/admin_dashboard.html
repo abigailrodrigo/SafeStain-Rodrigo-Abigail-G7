@@ -2,6 +2,9 @@
 
 {% block content %}
     <h2>Admin Dashboard</h2>
-    <p>Welcome, Admin {{ user.username }}!</p>
-    <p>You have full access to manage the product database and view users.</p>
+        <p>Welcome, Admin {{ user.username }}!</p>
+        <p>You have full access to manage the product database and view users.</p>
+
+    <h3>Admin Features</h3>
+        <p><a href="{% url 'product_list' %}">Manage Products</a></p>
 {% endblock %}
