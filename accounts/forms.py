@@ -34,5 +34,10 @@ class DiaryEntryForm(forms.ModelForm):
 class ProductSearchForm(forms.Form):
     query = forms.CharField(
         required=False, 
-        widget=forms.TextInput(attrs={'placeholder': 'Search by product name or brand...'})
+        widget=forms.TextInput(attrs={'placeholder': 'Search by product name or brand...', 'class': 'form-control'})
+    )
+    safety = forms.ChoiceField(
+        required=False,
+        choices=[('', 'Any Safety Rating'), ('Red', 'Red'), ('Yellow', 'Yellow'), ('Green', 'Green')],
+        widget=forms.Select(attrs={'class': 'form-select'})
     )
