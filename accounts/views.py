@@ -91,12 +91,15 @@ class ProductListView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         query = self.request.GET.get('query')
+        safety = self.request.GET.get('safety')
+        
+        products = Product.objects.all()
         if query:
-            return Product.objects.filter(
-                Q(name__icontains=query) | Q(brand__icontains=query)
-            )
-        return Product.objects.all()
-
+            products = products.filter(Q(name__icontains=query) | Q(brand__icontains=query))
+        if safety:
+            products = products.filter(safety_result=safety)
+        return products
+    
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['search_form'] = ProductSearchForm(self.request.GET)
