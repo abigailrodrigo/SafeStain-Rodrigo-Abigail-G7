@@ -7,6 +7,13 @@
             <div class="card-body p-4">
                 <h2 class="text-center mb-4">Login to SafeStain</h2>
                 
+{% if form.non_field_errors %}
+    <div class="alert alert-danger">
+        {% for error in form.non_field_errors %}
+            {{ error }}
+        {% endfor %}
+    </div>
+{% endif %}
                 <form method="post">
                     {% csrf_token %}
                     
