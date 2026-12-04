@@ -1,11 +1,36 @@
 {% extends 'registration/base.html' %}
 
 {% block content %}
-<h2>My Profile</h2>
-
-<form method="post" enctype="multipart/form-data">
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm mt-4">
+            <div class="card-body p-4">
+                <h2 class="mb-4">My Profile</h2>
+                
+<form method="post">
     {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Update Profile</button>
-</form>
+                    
+    {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label fw-bold">{{ field.label }}</label>
+                {{ field.errors }}
+            {% if field.name == 'skin_triggers' %}
+                <textarea name="{{ field.html_name }}" class="form-control" rows="4">{{ field.value|default_if_none:'' }}</textarea>
+            {% else %}
+            
+            <input type="{{ field.field.widget.input_type }}" 
+                name="{{ field.html_name }}" 
+                class="form-control" 
+                {% if field.value %}value="{{ field.value }}"{% endif %}>
+            {% endif %}
+    </div>
+            {% endfor %}
+
+    <button type="submit" class="btn btn-primary w-100 mt-3">Update Profile</button>
+                
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}
