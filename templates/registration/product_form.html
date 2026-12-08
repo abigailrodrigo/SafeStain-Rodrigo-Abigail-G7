@@ -1,0 +1,11 @@
+{% extends 'registration/base.html' %}
+
+{% block content %}
+    <h2>Add a New Product</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Save Product</button>
+        </form>
+    <a href="{% url 'product_list' %}">Cancel</a>
+{% endblock %}

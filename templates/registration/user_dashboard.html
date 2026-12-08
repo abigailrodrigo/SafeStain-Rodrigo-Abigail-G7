@@ -2,7 +2,13 @@
 
 {% block content %}
     <h2>User Dashboard</h2>
-    <p>Welcome, {{ user.username }}!</p>
-    <p>Your skin type is: {{ user.skin_type }}</p>
-    <p>Your triggers are: {{ user.skin_triggers }}</p>
+        <p>Welcome, {{ user.username }}!</p>
+        <p>Your skin type is: {{ user.skin_type }}</p>
+        <p>Your triggers are: {{ user.skin_triggers }}</p>
+
+    <hr>
+    <h3>My Features</h3>
+        <a href="{% url 'diary_list' %}">Go to Skin Diary</a> 
+            <br>
+        <a href="{% url 'product_list' %}">Search Products</a>
 {% endblock %}

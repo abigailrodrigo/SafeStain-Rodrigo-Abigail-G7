@@ -1,0 +1,36 @@
+{% extends 'registration/base.html' %}
+{% block content %}
+<h2>Product Search</h2>
+
+<div class="card p-3 mb-4">
+    <form method="get" class="row g-3">
+        <div class="col-md-6">
+            {{ search_form.query }}
+        </div>
+        <div class="col-md-4">
+            {{ search_form.safety }}
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+        </div>
+    </form>
+</div>
+
+{% if user.role == 'ADMIN' %}
+    <p><a href="{% url 'product_create' %}" class="btn btn-success mb-3">+ Add New Product</a></p>
+{% endif %}
+
+<hr>
+<ul class="list-group">
+    {% for product in products %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span><strong>{{ product.brand }}</strong> - {{ product.name }}</span>
+            <span class="badge bg-{% if product.safety_result == 'Red' %}danger{% elif product.safety_result == 'Yellow' %}warning text-dark{% else %}success{% endif %} rounded-pill">
+                {{ product.safety_result }}
+            </span>
+        </li>
+    {% empty %}
+        <li class="list-group-item">No products found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
