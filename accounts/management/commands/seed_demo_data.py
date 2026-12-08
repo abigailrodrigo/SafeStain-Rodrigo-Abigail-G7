@@ -64,7 +64,8 @@ class Command(BaseCommand):
 
         demo_user = User.objects.get(username=user_username)
         for rating in ("Happy", "Okay", "Sad"):
-            DiaryEntry.objects.get_or_create(user=demo_user, skin_rating=rating)
+            if not DiaryEntry.objects.filter(user=demo_user, skin_rating=rating).exists():
+                DiaryEntry.objects.create(user=demo_user, skin_rating=rating)
 
         sample_products = [
             {
